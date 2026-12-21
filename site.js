@@ -2,8 +2,11 @@
 const noSong = new URLSearchParams(location.search).get('v') === 'nosong';
 const variantB = true;
 document.body.classList.add('fx');
-if (noSong) {
-  document.querySelector('#intro-video source').src = 'assets/intro-final-nosong.mp4';
+// v10.2: على الموبايل (شاشة طولية) نستخدم نسخة 9:16 مخصوصة بدل قص الفيديو العريض.
+const portrait = matchMedia('(orientation:portrait)').matches;
+if (noSong || portrait) {
+  document.querySelector('#intro-video source').src = 'assets/intro-final-' + (noSong ? 'nosong' : 'fx') + (portrait ? '-9x16' : '') + '.mp4';
+  if (portrait) document.querySelector('#intro-video').poster = 'assets/intro-final-poster-9x16.jpg';
   document.querySelector('#intro-video').load();
 }
 
@@ -302,3 +305,5 @@ if (ctx && !reduceMotion.matches) {
   window.__evilKick = kick;
   kick();
 })();
+
+
