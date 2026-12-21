@@ -93,3 +93,8 @@
 .logo-panel{display:grid;place-items:center;min-height:clamp(260px,38vw,520px);background:radial-gradient(circle at 50% 40%,#2a1512,#0d0908 70%)}
 .logo-panel img{width:min(72%,380px);height:auto}
 
+
+/* v10.1: portrait phones - show the whole 16:9 intro frame instead of cropping the sides */
+@media (orientation:portrait){.intro{background:radial-gradient(120% 60% at 50% 22%,#2a1412,#0b0707 70%)}.intro video{object-fit:contain;object-position:50% 40%}.intro-shade{background:linear-gradient(180deg,rgba(11,7,7,0) 0,rgba(11,7,7,0) 55%,rgba(11,7,7,.7) 85%,#0b0707 100%)}}
+
+
